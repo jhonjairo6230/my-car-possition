@@ -5,15 +5,18 @@ struct SeatCalibrationScreen: View {
     @State private var viewModel: SeatCalibrationViewModel
     let preview: CameraPreviewSource
 
-    @State private var isShowingSillHelp = false
-    @State private var isShowingSeatHelp = false
+    /// Escena con la que se abre el tutorial; `nil` si está cerrado.
+    @State private var tutorialStart: TutorialStep?
     @Environment(\.dismiss) private var dismiss
 
-    init(viewModel: SeatCalibrationViewModel, preview: CameraPreviewSource) {
+    private let tutorial: TutorialPreferences
+
+    init(viewModel: SeatCalibrationViewModel, preview: CameraPreviewSource, tutorial: TutorialPreferences) {
         // `State(wrappedValue:)` conserva el primer ViewModel aunque SwiftUI
         // vuelva a crear esta vista.
         _viewModel = State(wrappedValue: viewModel)
         self.preview = preview
+        self.tutorial = tutorial
     }
 
     var body: some View {
@@ -30,13 +33,16 @@ struct SeatCalibrationScreen: View {
         }
         .navigationTitle("Nueva posición")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $isShowingSillHelp) {
-            SillHelpView()
+        .sheet(item: $tutorialStart) { start in
+            TutorialView(start: start)
         }
-        .sheet(isPresented: $isShowingSeatHelp) {
-            SeatHelpView()
+        .onAppear {
+            viewModel.onAppear()
+            // La primera vez, el tutorial se abre solo.
+            if viewModel.isSupported && tutorial.consumeFirstTime() {
+                tutorialStart = .sill
+            }
         }
-        .onAppear { viewModel.onAppear() }
         .onDisappear { viewModel.onDisappear() }
         .onChange(of: viewModel.step) { _, step in
             if case .saved = step { dismiss() }
@@ -75,10 +81,10 @@ struct SeatCalibrationScreen: View {
         }
     }
 
-    /// Abre la explicación de la pisadera (dónde están los dos puntos).
+    /// Abre el tutorial en la parte de la pisadera.
     private var sillHelpButton: some View {
         Button {
-            isShowingSillHelp = true
+            tutorialStart = .sill
         } label: {
             Label("¿Qué es la pisadera?", systemImage: "questionmark.circle")
                 .font(.footnote.weight(.semibold))
@@ -86,10 +92,10 @@ struct SeatCalibrationScreen: View {
         .padding(.top, 2)
     }
 
-    /// Abre la explicación de dónde apuntar en el asiento y qué dibuja la guía.
+    /// Abre el tutorial en la parte del asiento.
     private var seatHelpButton: some View {
         Button {
-            isShowingSeatHelp = true
+            tutorialStart = TutorialStep.firstSeatStep
         } label: {
             Label("¿Dónde apunto?", systemImage: "questionmark.circle")
                 .font(.footnote.weight(.semibold))

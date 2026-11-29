@@ -54,26 +54,54 @@ final class CarPositionUITests: XCTestCase {
         assertExists("Todo en su sitio", timeout: 10)
     }
 
-    func testTheSillHelpExplainsWhereToAim() {
+    func testTheSillHelpOpensTheTutorial() {
         app.buttons["Nueva posición"].firstMatch.tap()
 
         tap(app.buttons["¿Qué es la pisadera?"])
-        assertExists("¿Qué es la pisadera?")
-        tap(app.buttons["Entendido"])
+        assertExists("PISADERA")
+        tap(app.buttons["Saltar"])
 
         XCTAssertTrue(app.buttons["Marcar"].waitForExistence(timeout: 5))
     }
 
-    func testTheSeatHelpExplainsWhereToAim() {
+    func testTheSeatHelpOpensTheTutorialOnTheSeat() {
         app.buttons["Nueva posición"].firstMatch.tap()
         tapMark() // Pisadera, extremo trasero.
         tapMark() // Pisadera, extremo delantero.
 
         tap(app.buttons["¿Dónde apunto?"])
-        assertExists("Dónde apuntar")
-        tap(app.buttons["Entendido"])
+        assertExists("PUNTO 3 · BASE")
+        tap(app.buttons["Saltar"])
 
         XCTAssertTrue(app.buttons["Marcar"].waitForExistence(timeout: 5))
+    }
+
+    func testTheWholeTutorialFromTheList() {
+        tap(app.buttons["Cómo funciona"].firstMatch)
+        assertExists("PISADERA")
+        for _ in 0..<5 {
+            tap(app.buttons["Siguiente"])
+        }
+        tap(app.buttons["Entendido"])
+
+        XCTAssertTrue(app.buttons["Nueva posición"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    func testTheTutorialOpensByItselfTheFirstTime() {
+        app.terminate()
+        app.launchArguments = ["-uiTesting", "-firstLaunch"]
+        app.launch()
+
+        app.buttons["Nueva posición"].firstMatch.tap()
+        assertExists("PISADERA")
+        tap(app.buttons["Saltar"])
+        XCTAssertTrue(app.buttons["Marcar"].waitForExistence(timeout: 5))
+
+        // Ya no vuelve a abrirse solo.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.buttons["Nueva posición"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Marcar"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Saltar"].exists)
     }
 
     // MARK: - Ayudantes

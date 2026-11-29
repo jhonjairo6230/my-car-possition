@@ -34,6 +34,7 @@ final class AppContainer {
             // Las cámaras se crean al abrir su primera pantalla, no al arrancar.
             seatPreview: { [unowned self] in seatScanner },
             headPreview: { [unowned self] in headTracker },
+            tutorial: tutorialPreferences,
             makeSeatCalibration: { [unowned self] in makeSeatCalibrationViewModel() },
             makeProfile: { [unowned self] in makeProfileViewModel(profileID: $0) },
             makeSeatCheck: { [unowned self] in makeSeatCheckViewModel(profileID: $0) },
@@ -126,6 +127,19 @@ final class AppContainer {
             fatalError("No se pudo crear la base de datos en memoria: \(error)")
         }
     }
+
+    /// Si el tutorial ya se vio. En las pruebas de interfaz se guarda aparte
+    /// y cuenta como visto, salvo con `-firstLaunch` (para probar que se abre
+    /// solo la primera vez).
+    private lazy var tutorialPreferences: TutorialPreferences = {
+        guard isUITesting else { return TutorialPreferences() }
+        let suite = "uiTesting"
+        let defaults = UserDefaults(suiteName: suite) ?? .standard
+        defaults.removePersistentDomain(forName: suite)
+        let preferences = TutorialPreferences(defaults: defaults)
+        preferences.hasSeenTutorial = !ProcessInfo.processInfo.arguments.contains("-firstLaunch")
+        return preferences
+    }()
 
     /// Cámara trasera con realidad aumentada (guía del asiento).
     private lazy var seatScanner: SeatScanner & CameraPreviewSource = {

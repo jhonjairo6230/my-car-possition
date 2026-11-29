@@ -9,6 +9,7 @@ struct ProfilesScreen: View {
     let screens: ScreenFactory
 
     @State private var path: [AppRoute] = []
+    @State private var isShowingTutorial = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -21,6 +22,13 @@ struct ProfilesScreen: View {
             }
             .navigationTitle("Mi posición")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        isShowingTutorial = true
+                    } label: {
+                        Label("Cómo funciona", systemImage: "questionmark.circle")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         path.append(.newProfile)
@@ -30,6 +38,9 @@ struct ProfilesScreen: View {
                 }
             }
             .navigationDestination(for: AppRoute.self, destination: destination)
+            .sheet(isPresented: $isShowingTutorial) {
+                TutorialView()
+            }
             .onAppear { viewModel.load() }
             .onChange(of: path) { _, newPath in
                 if newPath.isEmpty { viewModel.load() }
@@ -44,7 +55,7 @@ struct ProfilesScreen: View {
     private func destination(_ route: AppRoute) -> some View {
         switch route {
         case .newProfile:
-            SeatCalibrationScreen(viewModel: screens.makeSeatCalibration(), preview: screens.seatPreview())
+            SeatCalibrationScreen(viewModel: screens.makeSeatCalibration(), preview: screens.seatPreview(), tutorial: screens.tutorial)
         case .profile(let id):
             ProfileScreen(viewModel: screens.makeProfile(id))
         case .seatCheck(let id):
@@ -66,6 +77,9 @@ struct ProfilesScreen: View {
                 path.append(.newProfile)
             }
             .buttonStyle(.borderedProminent)
+            Button("Ver cómo funciona") {
+                isShowingTutorial = true
+            }
         }
     }
 

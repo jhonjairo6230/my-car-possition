@@ -19,6 +19,8 @@ struct ScreenFactory {
     let seatPreview: () -> CameraPreviewSource
     /// Vista de la cámara frontal (cara).
     let headPreview: () -> CameraPreviewSource
+    /// Si el tutorial ya se vio (se abre solo la primera vez).
+    let tutorial: TutorialPreferences
     let makeSeatCalibration: () -> SeatCalibrationViewModel
     let makeProfile: (UUID) -> ProfileViewModel
     let makeSeatCheck: (UUID) -> SeatCheckViewModel

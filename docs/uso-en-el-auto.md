@@ -2,6 +2,11 @@
 
 ## 1. Guardar tu posición (una vez)
 
+> La primera vez que pulses **+** se abre un **tutorial animado** que enseña
+> todo esto en 20 segundos. Puedes volver a verlo desde **Cómo funciona** en
+> la lista, o desde **¿Qué es la pisadera?** y **¿Dónde apunto?** mientras
+> marcas.
+
 1. Deja todo a tu gusto: asiento, respaldo, volante y espejos.
 2. Abre la app → **+**. Se abre la **cámara trasera**. Mueve el móvil
    despacio unos segundos hasta que deje de pedirlo: ARKit está reconociendo
