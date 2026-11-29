@@ -6,10 +6,10 @@ de manejo cuando alguien más usó el auto.
 1. **Guardas tu asiento una vez:** con la **cámara trasera** apuntas a la
    pisadera de la puerta (la parte de abajo del marco: la referencia fija del
    auto) y marcas tres puntos del
-   asiento: el borde del cojín y dos del respaldo.
+   asiento: la orilla delantera de la base y dos del respaldo.
 2. **Cuando te devuelven el auto:** marcas otra vez la pisadera y la app
    **dibuja sobre el asiento real el asiento ideal** (una bola y una barra
-   verdes). Apuntas al cojín y al respaldo y te dice en vivo qué tocar:
+   verdes). Apuntas a la base del asiento y al respaldo y te dice en vivo qué tocar:
    *"Adelanta el asiento unos 3 cm"*, *"Endereza el respaldo unos 4°"*, con el
    **arco del ángulo** dibujado, hasta que sale **en su sitio**.
 3. **Complemento con la cámara frontal:** con el móvil en su soporte, la app
