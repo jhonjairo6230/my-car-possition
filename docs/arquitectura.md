@@ -61,6 +61,9 @@ flowchart LR
     P --> SK[Ajustar asiento<br/>guía AR]
     P --> HC[Calibrar con mi cara]
     P --> HK[Comprobar con mi cara]
+    L -.->|Cómo funciona| T[Tutorial animado]
+    SC -.->|primera vez, ¿Qué es la pisadera?, ¿Dónde apunto?| T
+    SK -.->|¿Qué es la pisadera?, ¿Dónde apunto?| T
 ```
 
 Ninguna pantalla con cámara abre otra con cámara: así nunca hay dos sesiones
@@ -110,5 +113,6 @@ sequenceDiagram
 | `CarFrame`, ángulos, evaluadores, mediana | `CarPositionTests/Domain` | Números a mano, incluido otro origen de ARKit y el auto en pendiente. |
 | Casos de uso | `CarPositionTests/Domain/UseCasesTests` | `InMemoryProfileRepository`. |
 | ViewModel | `CarPositionTests/Presentation` | `FakeSeatScanner.aim(at:)` y `FakeHeadTracker.emit(_:)`; se comprueba también el `AROverlay`. |
+| Tutorial (avance y "primera vez") | `CarPositionTests/Presentation/TutorialTests` | `TutorialScene.progress` y `TutorialPreferences` con un `UserDefaults` propio. |
 | Flujo completo | `CarPositionUITests` | App real con `-uiTesting` (cámaras simuladas). |
 | ARKit y SceneKit reales | — | A mano, en el auto. |

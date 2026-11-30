@@ -7,8 +7,8 @@ struct SeatCheckScreen: View {
     let preview: CameraPreviewSource
 
     @State private var isConfirmingIdeal = false
-    @State private var isShowingSillHelp = false
-    @State private var isShowingSeatHelp = false
+    /// Escena con la que se abre el tutorial; `nil` si está cerrado.
+    @State private var tutorialStart: TutorialStep?
 
     init(viewModel: SeatCheckViewModel, preview: CameraPreviewSource) {
         _viewModel = State(wrappedValue: viewModel)
@@ -43,11 +43,8 @@ struct SeatCheckScreen: View {
         } message: {
             Text("La próxima vez la guía buscará esta posición.")
         }
-        .sheet(isPresented: $isShowingSillHelp) {
-            SillHelpView()
-        }
-        .sheet(isPresented: $isShowingSeatHelp) {
-            SeatHelpView()
+        .sheet(item: $tutorialStart) { start in
+            TutorialView(start: start)
         }
         .onAppear { viewModel.onAppear() }
         .onDisappear { viewModel.onDisappear() }
@@ -89,10 +86,10 @@ struct SeatCheckScreen: View {
         }
     }
 
-    /// Abre la explicación de la pisadera (dónde están los dos puntos).
+    /// Abre el tutorial en la parte de la pisadera.
     private var sillHelpButton: some View {
         Button {
-            isShowingSillHelp = true
+            tutorialStart = .sill
         } label: {
             Label("¿Qué es la pisadera?", systemImage: "questionmark.circle")
                 .font(.footnote.weight(.semibold))
@@ -100,10 +97,10 @@ struct SeatCheckScreen: View {
         .padding(.top, 2)
     }
 
-    /// Abre la explicación de dónde apuntar en el asiento y qué dibuja la guía.
+    /// Abre el tutorial en la parte del asiento.
     private var seatHelpButton: some View {
         Button {
-            isShowingSeatHelp = true
+            tutorialStart = TutorialStep.firstSeatStep
         } label: {
             Label("¿Dónde apunto?", systemImage: "questionmark.circle")
                 .font(.footnote.weight(.semibold))
