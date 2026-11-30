@@ -8,6 +8,7 @@ struct SeatCheckScreen: View {
 
     @State private var isConfirmingIdeal = false
     @State private var isShowingSillHelp = false
+    @State private var isShowingSeatHelp = false
 
     init(viewModel: SeatCheckViewModel, preview: CameraPreviewSource) {
         _viewModel = State(wrappedValue: viewModel)
@@ -45,6 +46,9 @@ struct SeatCheckScreen: View {
         .sheet(isPresented: $isShowingSillHelp) {
             SillHelpView()
         }
+        .sheet(isPresented: $isShowingSeatHelp) {
+            SeatHelpView()
+        }
         .onAppear { viewModel.onAppear() }
         .onDisappear { viewModel.onDisappear() }
         .alert(item: $viewModel.alert) { alert in
@@ -61,16 +65,19 @@ struct SeatCheckScreen: View {
                 Text(landmark.instruction).font(.subheadline)
                 sillHelpButton
             case .cushion:
-                Text("Adelante/atrás y altura").font(.headline)
-                Text("Apunta al borde delantero del cojín y mueve el asiento hasta que la bola naranja toque la verde.")
+                Text("Asiento · adelante/atrás y altura").font(.headline)
+                Text("Apunta a la orilla delantera de la base del asiento. La bola verde marca dónde debe quedar: mueve el asiento con la palanca hasta que la bola naranja la toque.")
                     .font(.subheadline)
+                seatHelpButton
             case .backrestLower:
                 Text("Respaldo · parte baja").font(.headline)
                 Text(SeatLandmark.backrestLower.instruction).font(.subheadline)
+                seatHelpButton
             case .backrestUpper:
                 Text("Respaldo · ángulo").font(.headline)
-                Text("Apunta a la parte alta del respaldo y muévelo hasta que la barra naranja cubra la verde.")
+                Text("Apunta a la parte alta del respaldo. La barra verde es el ángulo ideal: inclina o endereza el respaldo hasta que la barra naranja la cubra.")
                     .font(.subheadline)
+                seatHelpButton
             case .done:
                 Text("Resumen").font(.headline)
             }
@@ -88,6 +95,17 @@ struct SeatCheckScreen: View {
             isShowingSillHelp = true
         } label: {
             Label("¿Qué es la pisadera?", systemImage: "questionmark.circle")
+                .font(.footnote.weight(.semibold))
+        }
+        .padding(.top, 2)
+    }
+
+    /// Abre la explicación de dónde apuntar en el asiento y qué dibuja la guía.
+    private var seatHelpButton: some View {
+        Button {
+            isShowingSeatHelp = true
+        } label: {
+            Label("¿Dónde apunto?", systemImage: "questionmark.circle")
                 .font(.footnote.weight(.semibold))
         }
         .padding(.top, 2)
@@ -143,19 +161,19 @@ struct SeatCheckScreen: View {
     }
 }
 
-/// Resultado del cojín: "En su sitio" o la lista de ajustes.
+/// Resultado de la base del asiento: "En su sitio" o la lista de ajustes.
 private struct CushionResult: View {
     let check: CushionCheck?
 
     var body: some View {
         if let check {
             if check.isMatch {
-                MatchLabel(text: "Cojín en su sitio")
+                MatchLabel(text: "Asiento en su sitio")
             } else {
                 AdjustmentList(adjustments: check.adjustments)
             }
         } else {
-            Text("Apunta al borde del cojín…").foregroundStyle(.secondary)
+            Text("Apunta a la orilla delantera de la base del asiento…").foregroundStyle(.secondary)
         }
     }
 }

@@ -2,15 +2,18 @@ import Foundation
 
 /// Textos de cada punto que se marca con la cámara trasera.
 ///
-/// El "umbral" del código (`sillRear`, `sillFront`) en la interfaz se llama
-/// **pisadera**: la parte de abajo del marco de la puerta, que es como se
-/// conoce en Colombia y se entiende sin explicación.
+/// En la interfaz se usan palabras de todos los días:
+///
+/// - El "umbral" del código (`sillRear`, `sillFront`) es la **pisadera**: la
+///   parte de abajo del marco de la puerta.
+/// - El "cojín" del código (`cushionFront`) es la **base del asiento**: donde
+///   uno se sienta. "Cojín" se confundía con una almohada.
 extension SeatLandmark {
     var title: String {
         switch self {
         case .sillRear: return "Pisadera, extremo trasero"
         case .sillFront: return "Pisadera, extremo delantero"
-        case .cushionFront: return "Borde delantero del cojín"
+        case .cushionFront: return "Borde delantero de la base del asiento"
         case .backrestLower: return "Respaldo, parte baja"
         case .backrestUpper: return "Respaldo, parte alta"
         }
@@ -23,9 +26,9 @@ extension SeatLandmark {
         case .sillFront:
             return "Ahora al otro extremo de la pisadera, junto al pilar A: el lado de las bisagras de la puerta, hacia el parabrisas."
         case .cushionFront:
-            return "Apunta al centro del borde delantero del cojín del asiento."
+            return "Apunta a la orilla de la base del asiento (donde te sientas) que queda bajo tus rodillas, en el centro."
         case .backrestLower:
-            return "Apunta al centro del respaldo, un palmo por encima del cojín."
+            return "Apunta al centro del respaldo, un palmo por encima de la base del asiento."
         case .backrestUpper:
             return "Apunta al centro del respaldo, justo debajo del reposacabezas."
         }

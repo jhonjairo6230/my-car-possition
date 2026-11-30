@@ -33,7 +33,8 @@ Documentación en `docs/`; decisiones en `docs/adr/`.
 - La app nunca termina por la base de datos: `openRecovering()` aparta la que
   no abre y avisa (`docs/adr/0012-base-de-datos-sin-cierres.md`).
 - Distancias en **metros** en el dominio; centímetros solo en la interfaz.
-- En la interfaz se dice **posición**; en el código, `DrivingProfile`.
+- En la interfaz se dice **posición**, **pisadera** y **base del asiento**; en
+  el código, `DrivingProfile`, `sill` y `cushion`.
 - Cada tipo lleva un comentario `///` que explica su papel (el porqué).
 - Interfaz, comentarios y documentación en español; identificadores en inglés.
 - Lógica nueva → pruebas en `CarPositionTests` con los dobles de `Doubles/`.

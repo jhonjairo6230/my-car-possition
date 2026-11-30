@@ -6,6 +6,7 @@ struct SeatCalibrationScreen: View {
     let preview: CameraPreviewSource
 
     @State private var isShowingSillHelp = false
+    @State private var isShowingSeatHelp = false
     @Environment(\.dismiss) private var dismiss
 
     init(viewModel: SeatCalibrationViewModel, preview: CameraPreviewSource) {
@@ -32,6 +33,9 @@ struct SeatCalibrationScreen: View {
         .sheet(isPresented: $isShowingSillHelp) {
             SillHelpView()
         }
+        .sheet(isPresented: $isShowingSeatHelp) {
+            SeatHelpView()
+        }
         .onAppear { viewModel.onAppear() }
         .onDisappear { viewModel.onDisappear() }
         .onChange(of: viewModel.step) { _, step in
@@ -53,6 +57,8 @@ struct SeatCalibrationScreen: View {
                     .font(.subheadline)
                 if landmark.isCarReference {
                     sillHelpButton
+                } else {
+                    seatHelpButton
                 }
             case .naming, .saved:
                 Text("Asiento medido").font(.headline)
@@ -75,6 +81,17 @@ struct SeatCalibrationScreen: View {
             isShowingSillHelp = true
         } label: {
             Label("¿Qué es la pisadera?", systemImage: "questionmark.circle")
+                .font(.footnote.weight(.semibold))
+        }
+        .padding(.top, 2)
+    }
+
+    /// Abre la explicación de dónde apuntar en el asiento y qué dibuja la guía.
+    private var seatHelpButton: some View {
+        Button {
+            isShowingSeatHelp = true
+        } label: {
+            Label("¿Dónde apunto?", systemImage: "questionmark.circle")
                 .font(.footnote.weight(.semibold))
         }
         .padding(.top, 2)

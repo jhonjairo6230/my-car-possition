@@ -30,7 +30,7 @@ final class CarPositionUITests: XCTestCase {
         // Referencia: los dos extremos de la pisadera.
         tapMark()
         tapMark()
-        assertExists("Cojín en su sitio", timeout: 10)
+        assertExists("Asiento en su sitio", timeout: 10)
 
         tap(app.buttons["Siguiente: respaldo"])
         tapMark()
@@ -59,6 +59,18 @@ final class CarPositionUITests: XCTestCase {
 
         tap(app.buttons["¿Qué es la pisadera?"])
         assertExists("¿Qué es la pisadera?")
+        tap(app.buttons["Entendido"])
+
+        XCTAssertTrue(app.buttons["Marcar"].waitForExistence(timeout: 5))
+    }
+
+    func testTheSeatHelpExplainsWhereToAim() {
+        app.buttons["Nueva posición"].firstMatch.tap()
+        tapMark() // Pisadera, extremo trasero.
+        tapMark() // Pisadera, extremo delantero.
+
+        tap(app.buttons["¿Dónde apunto?"])
+        assertExists("Dónde apuntar")
         tap(app.buttons["Entendido"])
 
         XCTAssertTrue(app.buttons["Marcar"].waitForExistence(timeout: 5))
